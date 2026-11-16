@@ -1953,7 +1953,7 @@ export const productsData = {
       'Telescopic MS Rod tower extending to 2 Meter (+/- 10 cm) in 2 minutes',
       'Manual step up and step down method with 2-minute closing time',
       'Ultra-portable 25 kg approx weight with waterproof tactical ABS black plastic casing',
-      '12-month manufacturer warranty'
+      '12 Months Comprehensive Onsite Warranty'
     ],
     highlights: [
       {
@@ -1978,7 +1978,7 @@ export const productsData = {
           'Tower: Telescopic MS Rod, Tower Height: 2 Meter +- 10 cm',
           'Time for Tower extension: 2 Min, Closing: 2 Min, Method: Manual',
           'Material Type: ABS Black, Body Material: Plastic, Waterproof: Yes',
-          'Weight: 25 Kg Approx., Warranty: 12 Month'
+          'Weight: 25 Kg Approx., Warranty: 12 Months Comprehensive Onsite Warranty'
         ]
       }
     ],
@@ -2023,7 +2023,7 @@ export const productsData = {
             { name: 'Body Material', value: 'Heavy-Duty Industrial Plastic' },
             { name: 'Waterproof Rating', value: 'Yes (Weatherproof Sealed Case)' },
             { name: 'Weight', value: '25 Kg Approx.' },
-            { name: 'Warranty', value: '12 Month' }
+            { name: 'Warranty', value: '12 Months Comprehensive Onsite Warranty' }
           ]
         }
       ]
@@ -2114,7 +2114,7 @@ export const productsData = {
       'Telescopic MS Rod tower extending to 102cm (+/- 10 cm) in just 60 seconds',
       'Step up & step down manual mechanism with 2-minute closing time',
       'Lightweight 20 kg approx weight with rugged ABS black plastic housing',
-      '12-month manufacturer warranty'
+      '12 Months Comprehensive Onsite Warranty'
     ],
     highlights: [
       {
@@ -2139,7 +2139,7 @@ export const productsData = {
           'Tower: Telescopic MS Rod, Tower Height: Expendable 102cm +- 10 cm',
           'Time for Tower extension: 60 sec, Closing: 2 Min, Method: Manual',
           'Material Type: ABS Black, Body Material: Plastic',
-          'Weight: 20 Kg Approx., Warranty: 12 Month'
+          'Weight: 20 Kg Approx., Warranty: 12 Months Comprehensive Onsite Warranty'
         ]
       }
     ],
@@ -2183,7 +2183,7 @@ export const productsData = {
             { name: 'Material Type', value: 'ABS Black' },
             { name: 'Body Material', value: 'Heavy-Duty Industrial Plastic' },
             { name: 'Weight', value: '20 Kg Approx.' },
-            { name: 'Warranty', value: '12 Month' }
+            { name: 'Warranty', value: '12 Months Comprehensive Onsite Warranty' }
           ]
         }
       ]

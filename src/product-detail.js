@@ -19,6 +19,16 @@ function apiUrl(path) {
   return `${API_BASE_URL}/${String(path).replace(/^\/+/, '')}`;
 }
 
+function escapeHtml(str) {
+  if (str === undefined || str === null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // Note: Header scroll and mobile menu toggling are handled globally by main.js
 
 // Determine which product to display
@@ -479,24 +489,24 @@ function renderReviewsSystem(product) {
 
     reviewsGrid.innerHTML = filtered.map(rev => {
       const stars = '★'.repeat(Math.min(5, Math.max(1, rev.rating || 5)));
-      const tagsHtml = (rev.tags || []).map(t => `<span class="review-tag-chip"># ${t}</span>`).join('');
+      const tagsHtml = (rev.tags || []).map(t => `<span class="review-tag-chip"># ${escapeHtml(t)}</span>`).join('');
       return `
-        <div class="review-card" data-rating="${rev.rating}" data-verified="${rev.verified ? 'true' : 'false'}">
+        <div class="review-card" data-rating="${escapeHtml(rev.rating)}" data-verified="${rev.verified ? 'true' : 'false'}">
           <div class="review-card-top">
             <div class="review-stars">${stars}</div>
             ${rev.verified ? `<div class="review-verified-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Verified Project</div>` : ''}
           </div>
-          <h4 class="review-card-title">${rev.title || 'Exceptional Machine Reliability'}</h4>
-          <p class="review-card-comment">"${rev.comment}"</p>
+          <h4 class="review-card-title">${escapeHtml(rev.title || 'Exceptional Machine Reliability')}</h4>
+          <p class="review-card-comment">"${escapeHtml(rev.comment)}"</p>
           ${tagsHtml ? `<div class="review-tags-wrap">${tagsHtml}</div>` : ''}
           <div class="review-author-block">
             <div class="review-author-left">
-              <span class="review-author-name">${rev.author}</span>
-              <span class="review-author-role">${rev.role} • <strong>${rev.company}</strong></span>
-              <span class="review-author-loc">📍 ${rev.location} (${rev.date})</span>
+              <span class="review-author-name">${escapeHtml(rev.author)}</span>
+              <span class="review-author-role">${escapeHtml(rev.role)} • <strong>${escapeHtml(rev.company)}</strong></span>
+              <span class="review-author-loc">📍 ${escapeHtml(rev.location)} (${escapeHtml(rev.date)})</span>
             </div>
-            <button type="button" class="review-helpful-action" data-count="${rev.helpfulCount || 20}">
-              👍 <span>${rev.helpfulCount || 20}</span>
+            <button type="button" class="review-helpful-action" data-count="${escapeHtml(rev.helpfulCount || 20)}">
+              👍 <span>${escapeHtml(rev.helpfulCount || 20)}</span>
             </button>
           </div>
         </div>
@@ -735,7 +745,7 @@ if (quoteForm) {
           if (badge) badge.textContent = `Ref #${quoteId}`;
           const msg = document.getElementById('detail-quote-success-msg');
           if (msg) {
-            msg.innerHTML = `Thank you, <strong>${payload.name}</strong>! Your official quotation request for <strong>${payload.product}</strong> (${payload.quantity}) has been registered at Roorkee Works.<br><br>📧 A commercial confirmation receipt has been emailed to <strong>${payload.email}</strong>. Our engineering desk will deliver your formal pricing and freight estimate within 2-4 business hours.`;
+            msg.innerHTML = `Thank you, <strong>${escapeHtml(payload.name)}</strong>! Your official quotation request for <strong>${escapeHtml(payload.product)}</strong> (${escapeHtml(payload.quantity)}) has been registered at Roorkee Works.<br><br>📧 A commercial confirmation receipt has been emailed to <strong>${escapeHtml(payload.email)}</strong>. Our engineering desk will deliver your formal pricing and freight estimate within 2-4 business hours.`;
           }
           const waBtn = document.getElementById('detail-quote-wa-btn');
           if (waBtn) {
@@ -842,7 +852,7 @@ if (enqForm) {
           if (badge) badge.textContent = `Ref #${enqId}`;
           const msg = document.getElementById('detail-enquiry-success-msg');
           if (msg) {
-            msg.innerHTML = `Thank you, <strong>${payload.name}</strong>! Your technical enquiry regarding <strong>${payload.product}</strong> has been received by our engineering team in Roorkee.<br><br>📧 An engineering acknowledgment has been emailed to <strong>${payload.email}</strong>. An application engineer will reach out via <strong>${payload.preferredChannel}</strong> within 2-4 business hours.`;
+            msg.innerHTML = `Thank you, <strong>${escapeHtml(payload.name)}</strong>! Your technical enquiry regarding <strong>${escapeHtml(payload.product)}</strong> has been received by our engineering team in Roorkee.<br><br>📧 An engineering acknowledgment has been emailed to <strong>${escapeHtml(payload.email)}</strong>. An application engineer will reach out via <strong>${escapeHtml(payload.preferredChannel)}</strong> within 2-4 business hours.`;
           }
           const waBtn = document.getElementById('detail-enquiry-wa-btn');
           if (waBtn) {

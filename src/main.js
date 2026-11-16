@@ -21,6 +21,16 @@ function apiUrl(path) {
   return `${API_BASE_URL}/${String(path).replace(/^\/+/, '')}`;
 }
 
+function escapeHtml(str) {
+  if (str === undefined || str === null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // --- Header Scroll Effect ---
 const header = document.getElementById('header');
 if (header) {
@@ -338,13 +348,10 @@ function initContactForm() {
           if (typeof window.gtagSendEvent === 'function') {
             window.gtagSendEvent();
           }
-          if (typeof window.gtagSendEvent === 'function') {
-            window.gtagSendEvent();
-          }
           if (typeof window.gtag === 'function') {
             window.gtag('event', 'generate_lead', {
               event_category: 'Lead',
-              event_label: product,
+              event_label: payload.product,
               send_to: 'AW-18518316054'
             });
           }
@@ -832,7 +839,7 @@ function initRequestForQuotation() {
 
           const successMsg = document.getElementById('rfq-success-msg');
           if (successMsg) {
-            successMsg.innerHTML = `Thank you, <strong>${name}</strong>! Your official quotation request for <strong>${product}</strong> (${quantity}) has been registered at Roorkee Works.<br><br>📧 A commercial confirmation email has been dispatched to <strong>${email}</strong>. Our engineering desk will deliver your formal pricing and freight estimate within 2-4 business hours.`;
+            successMsg.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>! Your official quotation request for <strong>${escapeHtml(product)}</strong> (${escapeHtml(quantity)}) has been registered at Roorkee Works.<br><br>📧 A commercial confirmation email has been dispatched to <strong>${escapeHtml(email)}</strong>. Our engineering desk will deliver your formal pricing and freight estimate within 2-4 business hours.`;
           }
 
           const waBtn = document.getElementById('rfq-wa-direct-btn');
@@ -860,7 +867,7 @@ function initRequestForQuotation() {
 
         const successMsg = document.getElementById('rfq-success-msg');
         if (successMsg) {
-          successMsg.innerHTML = `Thank you, <strong>${name}</strong>! We've prepared your quotation details for <strong>${product}</strong>.<br><br>Click below to connect directly with our sales engineer on WhatsApp for instant pricing.`;
+          successMsg.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>! We've prepared your quotation details for <strong>${escapeHtml(product)}</strong>.<br><br>Click below to connect directly with our sales engineer on WhatsApp for instant pricing.`;
         }
 
         const waBtn = document.getElementById('rfq-wa-direct-btn');
@@ -1206,7 +1213,7 @@ function initEnquiryModal() {
 
           const successMsg = document.getElementById('enquiry-success-msg');
           if (successMsg) {
-            successMsg.innerHTML = `Thank you, <strong>${name}</strong>! Your technical enquiry regarding <strong>${payload.product}</strong> has been received.<br><br>📧 A confirmation acknowledgment has been sent to <strong>${email}</strong>. Our engineering desk will connect via <strong>${preferredChannel}</strong> within 2-4 business hours.`;
+            successMsg.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>! Your technical enquiry regarding <strong>${escapeHtml(payload.product)}</strong> has been received.<br><br>📧 A confirmation acknowledgment has been sent to <strong>${escapeHtml(email)}</strong>. Our engineering desk will connect via <strong>${escapeHtml(preferredChannel)}</strong> within 2-4 business hours.`;
           }
 
           const waBtn = document.getElementById('enquiry-wa-direct-btn');
@@ -1230,7 +1237,7 @@ function initEnquiryModal() {
 
         const successMsg = document.getElementById('enquiry-success-msg');
         if (successMsg) {
-          successMsg.innerHTML = `Thank you, <strong>${name}</strong>! We've prepared your enquiry details.<br><br>Click below to connect directly with our engineering team on WhatsApp.`;
+          successMsg.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>! We've prepared your enquiry details.<br><br>Click below to connect directly with our engineering team on WhatsApp.`;
         }
 
         const waBtn = document.getElementById('enquiry-wa-direct-btn');
@@ -1462,8 +1469,8 @@ function initCareerForm() {
           statusEl.style.color = '#166534';
           statusEl.innerHTML = `
             <strong style="display:block; font-size:15px; margin-bottom:4px;">🎉 Application Submitted Successfully!</strong>
-            <div>${data.message}</div>
-            <div style="margin-top:6px; font-size:12.5px; color:#15803d;">Application Ref: <strong>#${data.applicationId}</strong> &bull; Resume: <strong>${data.candidate?.resumeName || file.name}</strong></div>
+            <div>${escapeHtml(data.message)}</div>
+            <div style="margin-top:6px; font-size:12.5px; color:#15803d;">Application Ref: <strong>#${escapeHtml(data.applicationId)}</strong> &bull; Resume: <strong>${escapeHtml(data.candidate?.resumeName || file.name)}</strong></div>
           `;
         }
         form.reset();
