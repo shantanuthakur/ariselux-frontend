@@ -31,6 +31,27 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function resolveWebsiteProductName(productIdOrName) {
+  const map = {
+    'ace-b-01': 'ACE B-01 Battery Operated Portable Light Tower',
+    'ace-b-02': 'ACE B-02 Battery Operated Mobile Light Tower',
+    'ace-b-04': 'ACE B-04 Battery Operated Mobile Light Tower',
+    'ace-lt-6000': 'ACE LT 6000 Diesel Mobile Light Tower',
+    'ace-lt-9000': 'ACE LT 9000 Diesel Mobile Light Tower',
+    'ace-lt-12000': 'ACE LT 12000 Diesel Mobile Light Tower',
+    'qube-power-max': 'ACE LT 12000 Diesel Mobile Light Tower',
+    'ace-3-slt-6000': 'ACE 3 SLT 6000 Solar Mobile Light Tower',
+    'ace-5-slt-6000': 'ACE 5 SLT 6000 Solar Mobile Light Tower',
+    'solar-surveillance-tower': 'Solar Powered Surveillance & Light Tower',
+    'without-genset': 'Mobile Light Tower (Without Genset)',
+    'ace-plt-4000': 'ACE PLT 4000 (Petrol Genset)',
+    'ace-pblt-4000': 'ACE PBLT 4000 (Hybrid Power)',
+    'ace-1-2-it-4500': 'ACE 1.2 IT 4500 (Inflatable Tower)'
+  };
+  const key = String(productIdOrName || '').trim().toLowerCase();
+  return map[key] || productIdOrName;
+}
+
 // --- Header Scroll Effect ---
 const header = document.getElementById('header');
 if (header) {
@@ -280,13 +301,26 @@ function initContactForm() {
   // Pre-select product dropdown if passed in URL query param: ?product=ace-b-01
   const selectedProduct = urlParams.get('product');
   if (selectedProduct) {
+    const rawKey = selectedProduct.trim().toLowerCase();
+    const canonicalId = rawKey === 'qube-power-max' ? 'ace-lt-12000' : rawKey;
+    const targetSlug = canonicalId.replace(/[^a-z0-9]/g, '');
     document.querySelectorAll('#contact-enquiry-form select[name="product"], #contact-quotation-form select[name="product"]').forEach(select => {
+      let matched = false;
       for (const option of select.options) {
-        const optVal = (option.value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-        const targetSlug = selectedProduct.toLowerCase().replace(/[^a-z0-9]/g, '');
-        if (optVal && (optVal === targetSlug || optVal.includes(targetSlug) || targetSlug.includes(optVal))) {
+        const optId = (option.dataset.productId || '').toLowerCase();
+        if (optId && optId === canonicalId) {
           option.selected = true;
+          matched = true;
           break;
+        }
+      }
+      if (!matched) {
+        for (const option of select.options) {
+          const optVal = (option.value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (optVal && (optVal === targetSlug || optVal.includes(targetSlug))) {
+            option.selected = true;
+            break;
+          }
         }
       }
     });
@@ -713,7 +747,8 @@ function initRequestForQuotation() {
     }
 
     const imgSrc = img ? img.src : '';
-    const specs = specsEl ? specsEl.textContent.trim().replace(/\s+/g, ' ') : '';
+    const specItems = specsEl ? Array.from(specsEl.querySelectorAll('.product-spec')).map(el => el.textContent.trim()).filter(Boolean) : [];
+    const specs = specItems.length > 0 ? specItems.join(' • ') : (specsEl ? specsEl.textContent.trim().replace(/\s+/g, ' ') : '');
     return { title, imgSrc, specs };
   }
 
@@ -1115,7 +1150,10 @@ function initEnquiryModal() {
       e.preventDefault();
       const card = btn.closest('.product-detail-card, .product-card, .product-item') || btn;
       const heading = card.querySelector('h4, h3, h5, .product-title');
-      const title = heading ? heading.textContent.trim().replace(/\s+/g, ' ') : (new URL(btn.href, window.location.origin).searchParams.get('product') || 'Mobile Light Tower');
+      const rawParam = btn.href ? new URL(btn.href, window.location.origin).searchParams.get('product') : '';
+      const title = heading
+        ? heading.textContent.trim().replace(/\s+/g, ' ')
+        : resolveWebsiteProductName(rawParam || 'Mobile Light Tower');
       openEnquiryModal({ title });
     });
   });
