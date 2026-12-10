@@ -1177,47 +1177,56 @@ body.nav-open .floating-actions,
 .hero {
   position: relative;
   width: 100%;
-  min-height: calc(100vh - 110px);
+  min-height: 0;
   height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
   overflow: hidden;
-  padding-top: 25px;
-  padding-bottom: 105px;
+  padding: 0;
   box-sizing: border-box;
 }
 
 .hero-bg {
-  position: absolute;
-  inset: 0;
+  grid-row: 1;
+  grid-column: 1;
+  position: relative;
+  inset: auto;
+  width: 100%;
   z-index: 0;
 }
 
 .hero-bg img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  display: block;
+  object-fit: contain;
   filter: none;
 }
 
 .hero-overlay {
-  position: absolute;
-  inset: 0;
+  grid-row: 1;
+  grid-column: 1;
+  position: relative;
+  inset: auto;
   background: linear-gradient(180deg,
       rgba(0, 0, 0, 0) 0%,
       rgba(0, 0, 0, 0) 45%,
       rgba(0, 0, 0, 0) 100%);
   z-index: 1;
+  pointer-events: none;
 }
 
 .hero-content {
+  grid-row: 1;
+  grid-column: 1;
+  align-self: center;
+  justify-self: center;
   position: relative;
   z-index: 2;
   text-align: center;
   max-width: 980px;
-  padding: 0 20px;
+  padding: 32px 20px;
 }
 
 .hero-content .section-label {
@@ -1277,11 +1286,6 @@ body.nav-open .floating-actions,
 }
 
 @media (min-width: 993px) and (max-height: 850px) {
-  .hero {
-    padding-top: 15px;
-    padding-bottom: 95px;
-    min-height: 580px;
-  }
 
   .hero-content .section-label {
     margin-bottom: 10px;
@@ -1311,12 +1315,14 @@ body.nav-open .floating-actions,
 
 /* Stats Bar */
 .hero-stats {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  grid-row: 2;
+  grid-column: 1;
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
   z-index: 2;
-  background: rgba(10, 17, 30, 0.45);
+  background: rgba(8, 12, 18, 0.96);
   backdrop-filter: blur(10px);
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
@@ -4154,18 +4160,44 @@ img.footer-logo {
     display: flex;
   }
 
-  /* Hero Section: Flow naturally on mobile & ....tablets, eliminate excess gaps */
+  /* Hero Section: Show full uncropped 16:9 image above hero copy on mobile & tablets */
   .hero {
     height: auto;
-    min-height: auto;
+    min-height: auto !important;
     padding: 0;
-    display: block;
+    display: flex;
+    flex-direction: column;
     position: relative;
+    background: #0a1220;
+  }
+
+  .hero-bg {
+    grid-row: auto;
+    grid-column: auto;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    z-index: 0;
+  }
+
+  .hero-bg img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .hero-overlay {
+    display: none;
   }
 
   .hero-content {
-    padding: 22px 18px 18px;
+    grid-row: auto;
+    grid-column: auto;
+    padding: 24px 18px 22px;
     max-width: 680px;
+    width: 100%;
     margin: 0 auto;
   }
 
@@ -4207,11 +4239,13 @@ img.footer-logo {
   }
 
   .hero-stats {
+    grid-row: auto;
+    grid-column: auto;
     position: relative;
     bottom: auto;
     left: auto;
     right: auto;
-    margin-top: 22px;
+    margin-top: 0;
     width: 100%;
     background: rgba(8, 12, 18, 0.96);
     border-top: 1px solid rgba(255, 255, 255, 0.12);
